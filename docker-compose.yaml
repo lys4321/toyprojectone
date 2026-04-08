@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: tp-one-pg-db
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=tp_one_root
+      - POSTGRES_PASSWORD=tp_one_pass
+      - POSTGRES_DB=tp_one_db
+      - TZ=Asia/Seoul
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+    volumes:
+      - ./.docker/pg_data:/var/lib/postgresql/data
