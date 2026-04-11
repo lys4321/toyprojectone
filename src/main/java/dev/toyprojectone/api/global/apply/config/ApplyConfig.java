@@ -1,13 +1,15 @@
 package dev.toyprojectone.api.global.apply.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.toyprojectone.api.global.apply.filter.DistTimeFilter;
 import dev.toyprojectone.api.global.apply.filter.DupReqFilter;
 import dev.toyprojectone.api.global.apply.filter.PayloadSizeFilter;
 import dev.toyprojectone.api.global.apply.filter.TrafficManageFilter;
-import jakarta.servlet.FilterRegistration;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 @Configuration
 public class ApplyConfig {
@@ -24,10 +26,10 @@ public class ApplyConfig {
     }
 
     @Bean
-    public FilterRegistrationBean<TrafficManageFilter> trafficManageFilter(){
+    public FilterRegistrationBean<TrafficManageFilter> trafficManageFilter(StringRedisTemplate redisTemplate){
         FilterRegistrationBean<TrafficManageFilter> registrationBean = new FilterRegistrationBean<>();
 
-        registrationBean.setFilter(new TrafficManageFilter());
+        registrationBean.setFilter(new TrafficManageFilter(redisTemplate));
         registrationBean.setOrder(2);
         registrationBean.addUrlPatterns("/api/consumer/apply/*");
 
@@ -46,10 +48,10 @@ public class ApplyConfig {
     }
 
     @Bean
-    public FilterRegistrationBean<DupReqFilter> dupReqFilter(){
+    public FilterRegistrationBean<DupReqFilter> dupReqFilter(StringRedisTemplate redisTemplate, ObjectMapper objectMapper){
         FilterRegistrationBean<DupReqFilter> registrationBean = new FilterRegistrationBean<>();
 
-        registrationBean.setFilter(new DupReqFilter());
+        registrationBean.setFilter(new DupReqFilter(redisTemplate, objectMapper));
         registrationBean.setOrder(4);
         registrationBean.addUrlPatterns("/api/consumer/apply/*");
 

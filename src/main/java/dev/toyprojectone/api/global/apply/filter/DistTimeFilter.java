@@ -22,6 +22,17 @@ public class DistTimeFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        long startTime = System.currentTimeMillis();
 
+        try{
+            filterChain.doFilter(request, response);
+        }
+        finally{
+            long duration = System.currentTimeMillis() - startTime;
+
+            if(duration > 1000){
+                logger.warn("Filter: Proccessing Time Too Slow");
+            }
+        }
     }
 }
