@@ -8,6 +8,11 @@ public class CustomException extends RuntimeException{
         this.codeEnum = codeEnum;
     }
 
+    public CustomException(CodeEnum codeEnum, Throwable cause){
+        super(codeEnum.getMessage(), cause);
+        this.codeEnum = codeEnum;
+    }
+
     public CodeEnum getCodeEnum(){
         return codeEnum;
     }

@@ -1,11 +1,14 @@
 package dev.toyprojectone.api.domain.item.repository;
 
 import dev.toyprojectone.api.domain.item.document.ItemDoc;
-import dev.toyprojectone.api.domain.item.entity.Item;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface ItemMongoRepository extends MongoRepository<ItemDoc, String> {
-    //Optional<ItemDoc> findByItemId(Long itemId);
+    void deleteByItemId(Long itemId);
+
+    ItemDoc findByItemId(Long itemId);
+
+    List<ItemDoc> findByItemIdIn(List<Long> itemIds);
 }

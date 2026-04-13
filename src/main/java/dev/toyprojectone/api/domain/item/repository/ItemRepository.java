@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ItemRepository extends JpaRepository<Item, Long> {
+    // 기본적인 save(), findById(), findAll(), delete()는 이미 포함
 }

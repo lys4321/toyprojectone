@@ -1,0 +1,51 @@
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tp_one_db
+    username: tp_one_root
+    password: tp_one_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    mongodb:
+      uri: mongodb://tp_one_root:tp_one_pass@localhost:27017/tp_one_mongo_db?authSource=admin
+  session:
+    store-type: redis
+    redis:
+      repository-type: default
+    timeout: 30m
+
+logging:
+  file:
+    name: logs/TP_ONE.log
+  level:
+    root: info
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 2
+      file-name-pattern: ${LOG_FILE}.%d{yyyyMMdd}.%i.log

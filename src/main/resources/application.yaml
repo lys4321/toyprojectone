@@ -31,6 +31,8 @@ spring:
     redis:
       host: localhost
       port: 6379
+    mongodb:
+      uri: mongodb://tp_one_root:tp_one_pass@localhost:27017/tp_one_mongo_db?authSource=admin
 
   session:
     store-type: redis
@@ -42,7 +44,7 @@ logging:
   file:
     name: logs/TP_ONE.log
   level:
-    root: debug
+    root: info
   logback:
     rollingpolicy:
       max-file-size: 10MB

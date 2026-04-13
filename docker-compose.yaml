@@ -18,3 +18,19 @@ services:
           cpus: '0.5'
     volumes:
       - ./.docker/pg_data:/var/lib/postgresql/data
+  mongo-db:
+    image: mongo:7.0
+    container_name: tp-one-mongo-db
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=tp_one_root
+      - MONGO_INITDB_ROOT_PASSWORD=tp_one_pass
+      - TZ=Asia/Seoul
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+    volumes:
+      - ./.docker/mongo_data:/data/db
