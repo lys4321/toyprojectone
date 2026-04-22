@@ -3,15 +3,9 @@ package dev.toyprojectone.api.domain.item.dto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.NullNode;
 import dev.toyprojectone.api.domain.item.document.ItemDoc;
 import dev.toyprojectone.api.domain.item.entity.Item;
-
-import javax.swing.plaf.InsetsUIResource;
-import java.lang.invoke.TypeDescriptor;
 import java.time.LocalDateTime;
-import java.util.Locale;
 
 public class ResponseItemDTO {
     private final Long id;

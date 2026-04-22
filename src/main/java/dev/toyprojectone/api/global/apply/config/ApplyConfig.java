@@ -13,6 +13,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 
 @Configuration
 public class ApplyConfig {
+    private static final String APPLY_URL_PATTERN = "/api/consumer/apply/*";
 
     @Bean
     public FilterRegistrationBean<DistTimeFilter> distTimeFilter(){
@@ -20,7 +21,7 @@ public class ApplyConfig {
 
         registrationBean.setFilter(new DistTimeFilter());
         registrationBean.setOrder(1);
-        registrationBean.addUrlPatterns("/api/consumer/apply/*");
+        registrationBean.addUrlPatterns(APPLY_URL_PATTERN);
 
         return registrationBean;
     }
@@ -31,7 +32,7 @@ public class ApplyConfig {
 
         registrationBean.setFilter(new TrafficManageFilter(redisTemplate));
         registrationBean.setOrder(2);
-        registrationBean.addUrlPatterns("/api/consumer/apply/*");
+        registrationBean.addUrlPatterns(APPLY_URL_PATTERN);
 
         return registrationBean;
     }
@@ -42,7 +43,7 @@ public class ApplyConfig {
 
         registrationBean.setFilter(new PayloadSizeFilter());
         registrationBean.setOrder(3);
-        registrationBean.addUrlPatterns("/api/consumer/apply/*");
+        registrationBean.addUrlPatterns(APPLY_URL_PATTERN);
 
         return registrationBean;
     }
@@ -53,7 +54,7 @@ public class ApplyConfig {
 
         registrationBean.setFilter(new DupReqFilter(redisTemplate, objectMapper));
         registrationBean.setOrder(4);
-        registrationBean.addUrlPatterns("/api/consumer/apply/*");
+        registrationBean.addUrlPatterns(APPLY_URL_PATTERN);
 
         return registrationBean;
     }
